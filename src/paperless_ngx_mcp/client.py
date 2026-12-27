@@ -207,7 +207,8 @@ class PaperlessClient:
         return {
             "document_id": document_id,
             "version_id": version_id,
-            "path": str(path),
+            "file_path": str(path),
+            "file_name": path.name,
             "mime_type": media_type,
             "size_bytes": size,
         }

@@ -98,7 +98,9 @@ async def test_file_tool_saves_local_document_without_returning_bytes(
         )
 
     assert result.structured_content is not None
-    target = Path(result.structured_content["path"])
+    target = Path(result.structured_content["file_path"])
+    assert result.structured_content["file_name"] == target.name
+    assert result.structured_content["document_id"] == 42
     assert target.parent == await asyncio.to_thread(transfer_dir.resolve)
     assert target.suffix == ".pdf"
     assert await asyncio.to_thread(target.read_bytes) == document

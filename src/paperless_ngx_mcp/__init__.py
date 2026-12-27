@@ -5,6 +5,6 @@ from importlib.metadata import PackageNotFoundError, version
 try:
     __version__ = version("local-paperless-ngx-mcp")
 except PackageNotFoundError:
-    __version__ = "0.11.1"
+    __version__ = "0.12.0"
 
 __all__ = ["__version__"]

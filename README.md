@@ -40,7 +40,7 @@ Install the desired release wheel as a local `uv` tool. Replace the version in
 the URL when installing a newer release:
 
 ```bash
-uv tool install "https://github.com/frankherchet/local-paperless-ngx-mcp/releases/download/v0.11.1/local_paperless_ngx_mcp-0.11.1-py3-none-any.whl"
+uv tool install "https://github.com/frankherchet/local-paperless-ngx-mcp/releases/download/v0.12.0/local_paperless_ngx_mcp-0.12.0-py3-none-any.whl"
 paperless-ngx-mcp setup
 ```
 
@@ -138,7 +138,7 @@ macOS/Linux or `where uv` on Windows to find the absolute executable path.
         "3.13",
         "--managed-python",
         "--from",
-        "https://github.com/frankherchet/local-paperless-ngx-mcp/releases/download/v0.11.1/local_paperless_ngx_mcp-0.11.1-py3-none-any.whl",
+        "https://github.com/frankherchet/local-paperless-ngx-mcp/releases/download/v0.12.0/local_paperless_ngx_mcp-0.12.0-py3-none-any.whl",
         "paperless-ngx-mcp"
       ]
     }
@@ -273,8 +273,25 @@ for example in a dedicated subfolder of your user profile. The server verifies
 permissions before each transfer. Do not use a shared, synced, or symlinked
 directory, or use a folder containing unrelated files.
 
-`preview_document` and `download_document` save a new file and return its
-path, MIME type, and size; they do not open it or place its bytes in the chat.
+`preview_document` and `download_document` save a new file and return
+`document_id`, `version_id`, `file_path` (absolute), `file_name`, `mime_type`,
+and `size_bytes`; they do not open it or place its bytes in the chat. The file
+is stored byte for byte as Paperless serves it. Use `original=true` when the
+uploaded resolution matters, such as for large drawings: OCR processing can
+alter the images in the archive copy.
+
+The MCP client must be able to reach the same folder. A client with a
+filesystem sandbox needs it as a writable root; for Codex:
+
+```toml
+[sandbox_workspace_write]
+writable_roots = ["/absolute/path/to/transfer-folder"]
+```
+
+If the server runs in a container, mount the folder at the same absolute path
+inside and outside (`-v /srv/paperless-transfer:/srv/paperless-transfer`) and
+run the server with the folder owner's user ID. Otherwise the returned
+`file_path` does not exist for the client, or the permission check fails.
 Paperless uses the archive copy when available unless `original=true`.
 Pass `version_id` to select a particular file version on servers that
 support document versions. These tools work in read-only mode because they

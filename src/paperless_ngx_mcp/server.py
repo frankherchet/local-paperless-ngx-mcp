@@ -156,7 +156,7 @@ def create_server(client: PaperlessClient | None = None) -> FastMCP:
         original: bool = False,
         version_id: int | None = None,
     ) -> JsonObject:
-        """Save the Paperless preview to a fresh local file and return its path.
+        """Save the Paperless preview to a fresh local file and return its absolute file_path.
 
         Defaults to the archive file when available. Set original=true to use
         the original file, or pass version_id to select a specific version.
@@ -173,7 +173,7 @@ def create_server(client: PaperlessClient | None = None) -> FastMCP:
         original: bool = False,
         version_id: int | None = None,
     ) -> JsonObject:
-        """Download a document to a fresh local file and return its path.
+        """Download a document to a fresh local file and return its absolute file_path.
 
         Defaults to the archive file when available. Set original=true to use
         the original file, or pass version_id to select a specific version.
